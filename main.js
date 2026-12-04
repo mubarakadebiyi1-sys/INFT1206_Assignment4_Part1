@@ -26,7 +26,23 @@ function returnRandomStoryString() {
 }
 
 function generateStory() {
-  story.textContent = returnRandomStoryString();
+  let newStory = returnRandomStoryString();
+
+  if (document.getElementById("uk").checked) {
+    const weight = Math.round(300 / 14);
+    const temperature = Math.round((94 - 32) * 5 / 9);
+
+    newStory = newStory
+      .replace("300 pounds", `${weight} stone`)
+      .replace("94 Fahrenheit", `${temperature} Celsius`);
+  }
+
+  const name = customName.value.trim();
+  if (name !== "") {
+    newStory = newStory.replace("Bob", () => name);
+  }
+
+  story.textContent = newStory;
   story.style.visibility = "visible";
 }
 
